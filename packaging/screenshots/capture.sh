@@ -13,11 +13,14 @@
 # Pillow (pip3 install Pillow), and Folder Drill not running.
 set -euo pipefail
 cd "${0:A:h}/../.."
+source packaging/signing.sh
 
 WHICH="${1:-all}"
 OUT="$PWD/build/screenshots"
 DEMO="$PWD/build/demo/Home"
-IDENTITY="${SIGN_IDENTITY:-Developer ID Application: ThisBrainAI LLC (TEAMID1234)}"
+# Developer ID from packaging/signing.env, else ad hoc. The sandboxed review build must be signed the
+# same way as any sandboxed Folder Drill you ran before, or macOS asks about its container.
+IDENTITY="${SIGN_IDENTITY:-${DEVELOPER_ID_IDENTITY:--}}"
 HERE=packaging/screenshots
 
 if pgrep -x FolderDrill >/dev/null; then

@@ -1,18 +1,18 @@
 #!/bin/zsh
 # Builds a universal, Developer ID–signed, notarized Folder Drill DMG in ./dist.
 #
-#   NOTARY_PROFILE=<profile> ./release.sh 1.0.0
+#   ./release.sh 1.1.0
 #
-# NOTARY_PROFILE is a notarytool keychain profile, created once with:
-#   xcrun notarytool store-credentials <profile> --apple-id <id> --team-id TEAMID1234
+# The Developer ID identity (DEVELOPER_ID_IDENTITY) and the notarytool keychain profile
+# (NOTARY_PROFILE) come from packaging/signing.env, which isn't in git: copy
+# packaging/signing.env.example. Either can also be set in the environment.
 # Set SKIP_NOTARIZE=1 to build a signed but un-notarized DMG (local testing only).
 set -euo pipefail
 cd "$(dirname "$0")"
+source packaging/signing.sh
 
 VERSION="${1:?usage: ./release.sh <version>   e.g. ./release.sh 1.0.0}"
-# Developer ID Application: ThisBrainAI LLC (TEAMID1234), by fingerprint since the
-# keychain may hold several copies of the same certificate.
-IDENTITY="${SIGN_IDENTITY:-${IDENTITY:-<Developer ID SHA-1>}}"
+IDENTITY="${DEVELOPER_ID_IDENTITY:?Set DEVELOPER_ID_IDENTITY in packaging/signing.env (see signing.env.example)}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-}"
 SKIP_NOTARIZE="${SKIP_NOTARIZE:-0}"
 

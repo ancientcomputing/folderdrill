@@ -7,7 +7,7 @@
 # productbuild and signed with the installer certificate. Upload the .pkg with Transporter.
 # App Review replaces notarization for this path.
 #
-# One-time setup in the Apple Developer portal (team TEAMID1234):
+# One-time setup in the Apple Developer portal:
 #   1. Identifiers: an App ID for ai.thisbrain.folderdrill (no extra capabilities).
 #   2. Profiles: a "Mac App Store Connect" distribution profile for it, downloaded into
 #      ~/Library/Developer/Xcode/UserData/Provisioning Profiles (or pass PROVISIONING_PROFILE).
@@ -16,16 +16,17 @@
 # Env:
 #   VERSION                  CFBundleShortVersionString (default 1.1.0)
 #   BUILD_NUMBER             CFBundleVersion; must increase with every upload (default: commit count)
-#   APP_SIGN_IDENTITY        default: Apple Distribution: ThisBrainAI LLC (TEAMID1234)
-#   INSTALLER_SIGN_IDENTITY  default: 3rd Party Mac Developer Installer: ThisBrainAI LLC (TEAMID1234)
+#   APP_SIGN_IDENTITY        the Apple Distribution identity       } from packaging/signing.env
+#   INSTALLER_SIGN_IDENTITY  the Mac Installer Distribution identity } (see signing.env.example)
 #   PROVISIONING_PROFILE     default: found by bundle id in Xcode's profile folder
 set -euo pipefail
 cd "${0:A:h}/.."
+source packaging/signing.sh
 
 BUNDLE_ID="ai.thisbrain.folderdrill"
 export VERSION="${VERSION:-1.1.0}"
-APP_SIGN_IDENTITY="${APP_SIGN_IDENTITY:-Apple Distribution: ThisBrainAI LLC (TEAMID1234)}"
-INSTALLER_SIGN_IDENTITY="${INSTALLER_SIGN_IDENTITY:-3rd Party Mac Developer Installer: ThisBrainAI LLC (TEAMID1234)}"
+APP_SIGN_IDENTITY="${APP_SIGN_IDENTITY:?Set APP_SIGN_IDENTITY in packaging/signing.env (see signing.env.example)}"
+INSTALLER_SIGN_IDENTITY="${INSTALLER_SIGN_IDENTITY:?Set INSTALLER_SIGN_IDENTITY in packaging/signing.env}"
 PROFILES_DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
 APP="build/FolderDrill.app"
 OUT="build/release-mas"

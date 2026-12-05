@@ -46,11 +46,12 @@ open build/FolderDrill.app
 open build/FolderDrill.app --args -start /Volumes/External
 ```
 
-To make a signed, notarized release DMG in `dist/` (needs the ThisBrainAI LLC
-Developer ID certificate and a notarytool keychain profile):
+Signing settings (which certificates to use and the notarytool profile) live in
+`packaging/signing.env`, which isn't in git. Copy `packaging/signing.env.example` and fill it in
+once. Then, to make a signed, notarized release DMG in `dist/`:
 
 ```bash
-NOTARY_PROFILE=<profile> ./release.sh 1.0.0
+./release.sh 1.1.0
 ```
 
 ### Mac App Store
